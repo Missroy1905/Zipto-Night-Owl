@@ -7,4 +7,4 @@ from read_csv('data/orders.csv', all_varchar = true);
 
 -- q11 raw rows stamped in UTC 
 select count(*) from read_csv('data/orders.csv', all_varchar = true) 
-where created_at like '%Z%';
+where created_at like '%Z';
