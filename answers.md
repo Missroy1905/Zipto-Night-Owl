@@ -15,7 +15,7 @@ Queries are DuckDB SQL, run from the repo root. Cleaned data is `data/orders_cle
 | 9 | Refund rate, night and day | **Night 2.72%, day 1.81%** |
 | 10 | Duplicate rows removed | **3,702** |
 | 11 | Raw rows stamped in UTC | **102,224** |
-| 12 | Night orders per assigned user and lift | pending |
+| 12 | Night orders per assigned user and lift | **Free delivery 0.7467, control 0.6501, lift 14.86%** |
 
 ## Queries
 
@@ -115,4 +115,17 @@ select hour_band, city, orders,
   round(if(hour_band = '00-04', s.cost, 0) / orders, 2) as store,
   round((net_revenue - rider - 7 * orders - if(hour_band = '00-04', s.cost, 0)) / orders, 2) as margin
 from t join store_cost s using (city) order by 1, 2;
+```
+
+### Q12
+Computed in `experiment.py` (`python experiment.py`), over all assigned users including those with zero orders.
+
+```sql
+SELECT a.experiment_group,
+  COUNT(o.order_id) * 1.0 / COUNT(DISTINCT a.customer_id) AS night_orders_per_user
+FROM 'data/experiment_assignment.csv' a
+LEFT JOIN 'data/orders_clean.parquet' o
+  ON o.customer_id = a.customer_id AND o.status = 'DELIVERED'
+  AND hour(o.created_ist) < 4 AND o.created_ist >= TIMESTAMP '2026-09-28'
+GROUP BY 1;
 ```

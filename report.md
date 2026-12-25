@@ -43,7 +43,43 @@ Night store cost is ₹2,300 × every night-enabled store × 56 nights (28 Sep t
 **Assumption:** the cost sheet formula does not mention refunds, so the main figures leave them out.
 
 ## 3. Experiment readout
-Pending.
+
+42,000 users: 21,098 free delivery, 20,902 control.
+
+**Randomisation:** no significant difference in group size (p = 0.34), city mix (p = 0.49), or pre-launch orders (p = 0.83) and AOV (p = 0.14).
+
+| Since launch, per assigned user | Control | Free | Difference (95% CI) | p |
+|---|---|---|---|---|
+| Night conversion | 21.18% | 21.53% | +0.35 pts (−0.43 to 1.14) | 0.38 |
+| Night orders | 0.650 | 0.747 | +0.097 (0.067 to 0.126) | <0.001 |
+| Night AOV (per order) | ₹474.54 | ₹475.54 | +₹0.99 (−4.21 to 6.19) | 0.71 |
+| Night margin | ₹40.30 | ₹27.82 | −₹12.48 (−14.16 to −10.80) | <0.001 |
+| Day orders | 3.421 | 3.454 | +0.033 (−0.026 to 0.091) | 0.28 |
+| Margin, all orders | ₹371.84 | ₹364.37 | −₹7.47 (−13.77 to −1.16) | 0.02 |
+
+**Novelty effect:** the lift in night orders was 36.6% in week 1, 27.2% in week 2, about 10–14% in weeks 3–6, 7.5% in week 7 (not significant) and 0% in week 8.
+
+**Reading:** free delivery brought more night orders from a similar number of users, lowered margin, and the extra ordering faded away.
+
+**Method:** Welch z-tests with 95% confidence intervals; per-order ratios use user-level standard errors. Margin here is before night store cost, which is a fixed cost that the delivery fee does not change.
+
+**With night store cost** (each city's total spread over its night orders):
+
+| Night margin | Control | Free | Difference (95% CI) |
+|---|---|---|---|
+| Per assigned user | −₹5.39 | −₹24.59 | −₹19.20 (−20.51 to −17.89) |
+| Per order | −₹8.29 | −₹32.93 | −₹24.64 (−26.17 to −23.10) |
+
+The conclusion holds either way: free delivery lowers margin. This allocation charges more store cost to the group that orders more, although the total store cost is fixed.
+
+### Where the experiment could be wrong
+
+- **Short window:** 8 weeks cannot show long-term habit or retention. The lift reaching zero in week 8 rests on one week.
+- **Shared operations:** both groups use the same stores and riders, so extra orders from one group could affect delivery times for the other. This was not tested.
+- **Small conversion effects:** the conversion interval is −0.43 to +1.14 points, so a small real effect cannot be ruled out.
+- **Many comparisons:** weekly and secondary tests are not adjusted for multiple testing.
+- **Store cost allocation:** splitting a fixed cost by orders charges more to the group that orders more.
+- **Scope:** results apply to these 4 cities and to a ₹25 fee against ₹0, not to other fee levels.
 
 ## 4. Dashboard
 Link pending.
